@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #0a0b10; color: #e8ecff; display: flex; justify-content: center; padding: 20px; }
+  .container { background: rgba(15, 19, 36, 0.85); padding: 20px; border-radius: 15px; width: 100%; max-width: 420px; }
+  h1 { text-align: center; color: #7cf7ff; }
+  label { display: block; margin-top: 10px; }
+  input, button { width: 100%; padding: 10px; margin-top: 5px; border-radius: 8px; border: none; font-size: 1rem; }
+  input { background: rgba(255,255,255,0.1); color: #e8ecff; }
+  button { background: linear-gradient(45deg, #7cf7ff, #a16bff); color: white; font-weight: bold; margin-top: 15px; cursor: pointer; }
+  button:hover { opacity: 0.9; }
+  .error { color: #ff6b6b; margin-top: 10px; display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Admin-Login</h1>
+  <form id="login-form">
+    <label for="username">Benutzername</label>
+    <input id="username" type="text" required>
+    <label for="password">Passwort</label>
+    <input id="password" type="password" required>
+    <button type="submit">Einloggen</button>
+    <div id="error-message" class="error">Falscher Benutzername oder Passwort!</div>
+  </form>
+</div>
+<script>
+  document.getElementById('login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const user = document.getElementById('username').value.trim();
+    const pass = document.getElementById('password').value.trim();
+    const errorDiv = document.getElementById('error-message');
+    if (user === 'admin' && pass === '1234') {
+      window.location.href = 'admin_dashboard.html';
+    } else {
+      errorDiv.style.display = 'block';
+    }
+  });
+</script>
+</body>
+</html>
